@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fullstack Angular & .NET — Your Journey | Steps Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #080c18;
+    --surface:  #0f1623;
+    --surface2: #141d2e;
+    --border:   #1c2b40;
+    --cyan:     #00d4ff;
+    --blue:     #2563eb;
+    --violet:   #7c3aed;
+    --green:    #10b981;
+    --amber:    #f59e0b;
+    --pink:     #ec4899;
+    --orange:   #f97316;
+    --text:     #e2e8f0;
+    --muted:    #5a7096;
+    --white:    #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .pbar {
+    position: fixed; top: 0; left: 0;
+    height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    z-index: 999;
+    transition: width .1s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 110px 24px 90px;
+    text-align: center;
+    background: radial-gradient(ellipse 90% 70% at 50% -5%, #0b1f3a 0%, transparent 68%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 52px 52px;
+    opacity: .28;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cyan); border: 1px solid var(--cyan);
+    border-radius: 4px; padding: 4px 14px; margin-bottom: 28px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    font-weight: 700; line-height: 1.06; letter-spacing: -.03em;
+    position: relative; margin-bottom: 22px;
+  }
+  .hero h1 .c1 { color: var(--cyan); }
+  .hero h1 .c2 { color: var(--violet); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 580px; margin: 0 auto 52px; position: relative;
+  }
+  .hero-stats {
+    display: flex; gap: 16px; justify-content: center;
+    flex-wrap: wrap; position: relative;
+  }
+  .stat-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: 10px 26px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .stat-pill strong {
+    font-size: 1.45rem; font-weight: 700; color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat-pill span { font-size: .83rem; color: var(--muted); }
+
+  /* ── BEFORE / AFTER ── */
+  .ba-wrap {
+    max-width: 900px; margin: 0 auto;
+    padding: 0 24px 80px;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 0;
+  }
+  .ba-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 30px;
+  }
+  .ba-card.before { border-color: #3b1212; }
+  .ba-card.after  { border-color: #0f2e1e; }
+  .ba-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .before .ba-label { color: #f87171; }
+  .after  .ba-label { color: var(--green); }
+  .ba-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .ba-card li { font-size: .88rem; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; }
+  .ba-card li::before { flex-shrink: 0; margin-top: 2px; }
+  .before li::before { content: '✕'; color: #f87171; }
+  .after  li::before { content: '✓'; color: var(--green); }
+  .ba-arrow { width: 60px; text-align: center; font-size: 1.8rem; color: var(--cyan); }
+
+  /* ── PHASE DIVIDER ── */
+  .phase-divider {
+    display: flex; align-items: center; gap: 16px;
+    max-width: 960px; margin: 0 auto 40px;
+    padding: 0 24px;
+  }
+  .phase-divider-line { flex: 1; height: 1px; background: var(--border); }
+  .phase-divider-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px; font-weight: 700;
+  }
+  .label-fe  { color: var(--cyan);   background: rgba(0,212,255,.08);   border: 1px solid rgba(0,212,255,.2);   }
+  .label-be  { color: var(--violet); background: rgba(124,58,237,.08);  border: 1px solid rgba(124,58,237,.2);  }
+  .label-ang { color: var(--pink);   background: rgba(236,72,153,.08);  border: 1px solid rgba(236,72,153,.2);  }
+  .label-fin { color: var(--amber);  background: rgba(245,158,11,.08);  border: 1px solid rgba(245,158,11,.2);  }
+
+  /* ── SECTION TITLE ── */
+  .sec-title { text-align: center; padding: 0 24px 52px; }
+  .sec-title h2 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700; letter-spacing: -.02em; margin-bottom: 10px;
+  }
+  .sec-title p { color: var(--muted); font-size: .95rem; }
+
+  /* ── JOURNEY TIMELINE ── */
+  .journey {
+    max-width: 960px; margin: 0 auto;
+    padding: 0 24px 80px; position: relative;
+  }
+  .journey::before {
+    content: '';
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom,
+      var(--cyan) 0%,
+      var(--blue) 30%,
+      var(--violet) 60%,
+      var(--pink) 80%,
+      var(--amber) 100%);
+    transform: translateX(-50%);
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 1fr 64px 1fr;
+    align-items: start;
+    margin-bottom: 56px;
+  }
+
+  .pc { /* phase content */
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 26px;
+    transition: border-color .2s, transform .2s;
+  }
+  .pc:hover { border-color: var(--cyan); transform: translateY(-2px); }
+
+  .phase:nth-child(odd)  .pc  { grid-column: 1; grid-row: 1; }
+  .phase:nth-child(odd)  .pd  { grid-column: 2; grid-row: 1; }
+  .phase:nth-child(odd)  .pe  { grid-column: 3; grid-row: 1; }
+  .phase:nth-child(even) .pe  { grid-column: 1; grid-row: 1; }
+  .phase:nth-child(even) .pd  { grid-column: 2; grid-row: 1; }
+  .phase:nth-child(even) .pc  { grid-column: 3; grid-row: 1; }
+
+  .pd { /* phase dot */
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 18px; gap: 0;
+  }
+  .dot {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700;
+    flex-shrink: 0; z-index: 1; border: 2px solid var(--bg);
+  }
+
+  /* colour sets */
+  .d-fe   .dot { background:#0d2535; color:var(--cyan);   }
+  .d-be   .dot { background:#1a1040; color:var(--violet); }
+  .d-ang  .dot { background:#2a0a1e; color:var(--pink);   }
+  .d-fin  .dot { background:#2a1800; color:var(--amber);  }
+  .d-end  .dot { background:#0f2e1e; color:var(--green);  font-size:1rem; }
+
+  /* accent borders per track */
+  .track-fe  .pc:hover { border-color: var(--cyan);   }
+  .track-be  .pc:hover { border-color: var(--violet); }
+  .track-ang .pc:hover { border-color: var(--pink);   }
+  .track-fin .pc:hover { border-color: var(--amber);  }
+
+  .ph { /* phase header */
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 10px; margin-bottom: 12px;
+  }
+  .pt { font-size: 1rem; font-weight: 600; }
+  .hrs {
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+    border-radius: 6px; padding: 3px 10px; white-space: nowrap; flex-shrink: 0;
+  }
+  .hrs-fe  { color:var(--cyan);   background:rgba(0,212,255,.1);   border:1px solid rgba(0,212,255,.25);   }
+  .hrs-be  { color:var(--violet); background:rgba(124,58,237,.1);  border:1px solid rgba(124,58,237,.25);  }
+  .hrs-ang { color:var(--pink);   background:rgba(236,72,153,.1);  border:1px solid rgba(236,72,153,.25);  }
+  .hrs-fin { color:var(--amber);  background:rgba(245,158,11,.1);  border:1px solid rgba(245,158,11,.25);  }
+
+  .outcome {
+    font-size: .8rem; font-style: italic; margin-bottom: 12px;
+    padding-bottom: 11px; border-bottom: 1px solid var(--border);
+  }
+  .track-fe  .outcome { color: var(--cyan);   }
+  .track-be  .outcome { color: var(--violet); }
+  .track-ang .outcome { color: var(--pink);   }
+  .track-fin .outcome { color: var(--amber);  }
+
+  .tl { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .tl li {
+    font-size: .81rem; color: var(--muted);
+    display: flex; align-items: flex-start; gap: 7px; line-height: 1.4;
+  }
+  .tl li::before { content: '›'; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .track-fe  .tl li::before { color: var(--cyan);   }
+  .track-be  .tl li::before { color: var(--violet); }
+  .track-ang .tl li::before { color: var(--pink);   }
+  .track-fin .tl li::before { color: var(--amber);  }
+
+  /* ── SKILLS GRID ── */
+  .skills-section {
+    background: var(--surface); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); padding: 72px 24px;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px; max-width: 1000px; margin: 0 auto;
+  }
+  .sk {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; text-align: center;
+    transition: border-color .2s, transform .2s;
+  }
+  .sk:hover { transform: translateY(-2px); }
+  .sk-fe:hover  { border-color: var(--cyan);   }
+  .sk-be:hover  { border-color: var(--violet); }
+  .sk-ang:hover { border-color: var(--pink);   }
+  .sk-gen:hover { border-color: var(--green);  }
+  .sk-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .sk-name { font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+  .sk-desc { font-size: .76rem; color: var(--muted); }
+
+  /* ── TRACK LEGEND ── */
+  .legend {
+    display: flex; justify-content: center; gap: 24px;
+    flex-wrap: wrap; padding: 0 24px 60px;
+  }
+  .leg-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .82rem; color: var(--muted);
+  }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ── CTA ── */
+  .cta {
+    text-align: center; padding: 80px 24px 60px;
+    background: radial-gradient(ellipse 70% 80% at 50% 110%, #0b1f3a 0%, transparent 70%);
+  }
+  .cta h2 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700; letter-spacing: -.02em; margin-bottom: 14px;
+  }
+  .cta p { color: var(--muted); margin-bottom: 36px; font-size: .95rem; }
+  .contact-row {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: .82rem;
+  }
+  .contact-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 20px; color: var(--text);
+    text-decoration: none; transition: border-color .2s;
+  }
+  .contact-item:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .journey::before { left: 24px; }
+    .phase { grid-template-columns: 48px 1fr !important; }
+    .phase:nth-child(odd)  .pc,
+    .phase:nth-child(even) .pc { grid-column: 2; grid-row: 1; }
+    .phase:nth-child(odd)  .pd,
+    .phase:nth-child(even) .pd { grid-column: 1; grid-row: 1; }
+    .pe { display: none !important; }
+    .ba-wrap { grid-template-columns: 1fr; }
+    .ba-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="pbar" id="pbar"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Steps Learning · Fullstack Angular & .NET Diploma</div>
+  <h1>From Zero to<br><span class="c1">Front-End</span> + <span class="c2">Back-End</span><br>Developer</h1>
+  <p class="hero-sub">One diploma. Two stacks. The complete path from writing your very first HTML tag to deploying a full-stack web application that real users can open in a browser.</p>
+  <div class="hero-stats">
+    <div class="stat-pill"><strong>300</strong><span>Total hours</span></div>
+    <div class="stat-pill"><strong>12</strong><span>Months</span></div>
+    <div class="stat-pill"><strong>21</strong><span>Technical modules</span></div>
+    <div class="stat-pill"><strong>10+</strong><span>Real projects</span></div>
+    <div class="stat-pill"><strong>100+</strong><span>Assignments</span></div>
+    <div class="stat-pill"><strong>ISO</strong><span>9001:2015 certified</span></div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<div class="ba-wrap">
+  <div class="ba-card before">
+    <div class="ba-label">Day 1 — You start with</div>
+    <ul>
+      <li>No programming experience at all</li>
+      <li>No idea what HTML, CSS, or JavaScript are</li>
+      <li>No knowledge of databases or servers</li>
+      <li>No portfolio, no GitHub, no CV to show</li>
+    </ul>
+  </div>
+  <div class="ba-arrow">→</div>
+  <div class="ba-card after">
+    <div class="ba-label">Month 12 — You can</div>
+    <ul>
+      <li>Build pixel-perfect, responsive UIs</li>
+      <li>Write professional TypeScript & Angular apps</li>
+      <li>Design & query SQL databases like a pro</li>
+      <li>Build and secure REST APIs with .NET</li>
+      <li>Connect a full Angular front-end to a .NET back-end</li>
+      <li>Deploy apps to the web — and get hired or freelance</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION TITLE -->
+<div class="sec-title">
+  <h2>Your 12-Month Learning Journey</h2>
+  <p>Three tracks, one destination. Every module unlocks the next.</p>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--cyan)"></div>Front-End Track</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--violet)"></div>Back-End Track</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--pink)"></div>Angular Track</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>Career & Projects</div>
+</div>
+
+<!-- JOURNEY -->
+<div class="journey">
+
+  <!-- FRONT-END divider -->
+  <div class="phase-divider">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label label-fe">🎨 Front-End Track — Months 1–4</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <!-- 1. HTML -->
+  <div class="phase track-fe">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">HTML — The Skeleton of Every Website</div>
+        <div class="hrs hrs-fe">6 hrs</div>
+      </div>
+      <div class="outcome">You go from "I've never written code" to building your first real web page.</div>
+      <ul class="tl">
+        <li>How the web works — what a browser actually does with your code</li>
+        <li>HTML tags, attributes, and the structure every page shares</li>
+        <li>Forms and tables — collecting and displaying data</li>
+        <li>Linking pages together and embedding images and media</li>
+        <li>Metadata — making your page findable by search engines</li>
+      </ul>
+    </div>
+    <div class="pd d-fe"><div class="dot">01</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 2. CSS -->
+  <div class="phase track-fe">
+    <div class="pe"></div>
+    <div class="pd d-fe"><div class="dot">02</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">CSS — Making Things Look Good</div>
+        <div class="hrs hrs-fe">4 hrs</div>
+      </div>
+      <div class="outcome">Your page stops looking like a plain text document and starts looking like a real website.</div>
+      <ul class="tl">
+        <li>Selectors — targeting exactly the element you want to style</li>
+        <li>The box model — why things are where they are on screen</li>
+        <li>Typography, colours, and backgrounds</li>
+        <li>Pseudo-classes — hover, focus, and interactive states</li>
+        <li>Best practices so your CSS doesn't turn into a mess</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. JavaScript -->
+  <div class="phase track-fe">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">JavaScript — Bringing Pages to Life</div>
+        <div class="hrs hrs-fe">15 hrs</div>
+      </div>
+      <div class="outcome">Your pages react, change, and communicate — they become real apps, not just documents.</div>
+      <ul class="tl">
+        <li>Variables, operators, and control structures — the logic of code</li>
+        <li>Functions and objects — organising your programs</li>
+        <li>DOM manipulation — changing the page without refreshing it</li>
+        <li>Events — responding to clicks, scrolls, and user input</li>
+        <li>AJAX and JSON — fetching live data from servers</li>
+        <li>Local storage — saving data in the browser</li>
+        <li>Async programming — timers and non-blocking code</li>
+      </ul>
+    </div>
+    <div class="pd d-fe"><div class="dot">03</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 4. HTML5 -->
+  <div class="phase track-fe">
+    <div class="pe"></div>
+    <div class="pd d-fe"><div class="dot">04</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">HTML5 — Modern, Semantic & Accessible</div>
+        <div class="hrs hrs-fe">5 hrs</div>
+      </div>
+      <div class="outcome">You write HTML that search engines love and screen readers can navigate — the mark of a professional.</div>
+      <ul class="tl">
+        <li>Semantic elements — &lt;header&gt;, &lt;main&gt;, &lt;article&gt; and why they matter</li>
+        <li>Multimedia: embedding video and audio natively</li>
+        <li>SEO meta tags — helping people find your pages</li>
+        <li>Accessibility — building for every user, not just some</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. CSS3 -->
+  <div class="phase track-fe">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">CSS3 — Animations, Transitions & Effects</div>
+        <div class="hrs hrs-fe">4 hrs</div>
+      </div>
+      <div class="outcome">Your UI moves, responds, and impresses — without a single JavaScript line for the visuals.</div>
+      <ul class="tl">
+        <li>CSS transitions and animations — smooth, professional movement</li>
+        <li>2D & 3D transformations — rotate, scale, skew</li>
+        <li>Advanced backgrounds, borders, and shadows</li>
+        <li>Custom web fonts and text effects</li>
+        <li>Flexbox and Grid — the two layout systems every developer uses daily</li>
+      </ul>
+    </div>
+    <div class="pd d-fe"><div class="dot">05</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 6. Responsive -->
+  <div class="phase track-fe">
+    <div class="pe"></div>
+    <div class="pd d-fe"><div class="dot">06</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Responsive Web Design — Every Screen, Every Device</div>
+        <div class="hrs hrs-fe">6 hrs</div>
+      </div>
+      <div class="outcome">Your pages look great on a phone, a tablet, and a widescreen monitor — automatically.</div>
+      <ul class="tl">
+        <li>Media queries — adapting layouts based on screen size</li>
+        <li>Flexbox and Grid for responsive layouts in depth</li>
+        <li>Mobile-first thinking — designing small, scaling up</li>
+        <li>Fluid images, relative units, and viewport tricks</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. Bootstrap -->
+  <div class="phase track-fe">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Bootstrap 5 — Build Fast with a Component Library</div>
+        <div class="hrs hrs-fe">6 hrs</div>
+      </div>
+      <div class="outcome">You build a complete, professional-looking multi-page website in hours, not days.</div>
+      <ul class="tl">
+        <li>The Bootstrap grid — responsive columns without writing a single media query</li>
+        <li>Ready-made components: navbars, cards, modals, carousels</li>
+        <li>Utility classes — spacing, colours, and display in seconds</li>
+        <li>JavaScript-powered components: dropdowns, tooltips, toasts</li>
+        <li>Bootstrap Icons library</li>
+      </ul>
+    </div>
+    <div class="pd d-fe"><div class="dot">07</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 8. Tailwind -->
+  <div class="phase track-fe">
+    <div class="pe"></div>
+    <div class="pd d-fe"><div class="dot">08</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Tailwind CSS — Design System Thinking</div>
+        <div class="hrs hrs-fe">9 hrs</div>
+      </div>
+      <div class="outcome">You style UIs the way modern startups do — utility-first, consistent, and fast to iterate.</div>
+      <ul class="tl">
+        <li>Utility classes — no more naming CSS classes for every element</li>
+        <li>Hover, focus, and other state variants built right in</li>
+        <li>Spacing, colour, and typography from a design system</li>
+        <li>Custom configuration — make Tailwind match your brand</li>
+        <li>Directives and layers — combining Tailwind with custom CSS</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. SCSS -->
+  <div class="phase track-fe">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">SCSS — Professional CSS Architecture</div>
+        <div class="hrs hrs-fe">3 hrs</div>
+      </div>
+      <div class="outcome">You write CSS like a senior developer — variables, mixins, nesting, and reusable logic.</div>
+      <ul class="tl">
+        <li>Variables — one change, every colour updates everywhere</li>
+        <li>Nesting — keep styles grouped and readable</li>
+        <li>Mixins and extends — stop repeating yourself</li>
+        <li>Functions, operators, and control loops in CSS</li>
+        <li>Partials — splitting styles into maintainable files</li>
+      </ul>
+    </div>
+    <div class="pd d-fe"><div class="dot">09</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 10. ES6 -->
+  <div class="phase track-fe">
+    <div class="pe"></div>
+    <div class="pd d-fe"><div class="dot">10</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">ES6 & Modern JavaScript — Writing JS Like the Pros</div>
+        <div class="hrs hrs-fe">9 hrs</div>
+      </div>
+      <div class="outcome">You stop writing old-style JavaScript and start writing the modern syntax every framework expects.</div>
+      <ul class="tl">
+        <li>Arrow functions, destructuring, and template literals</li>
+        <li>Promises and async/await — handling asynchronous code cleanly</li>
+        <li>ES6 modules — import and export between files</li>
+        <li>Classes, iterators, generators, and symbols</li>
+        <li>Spread/rest operators, Maps, Sets, and new array methods</li>
+        <li>Proxy & Reflect — meta-programming for advanced patterns</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11. TypeScript -->
+  <div class="phase track-fe">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">TypeScript — JavaScript with Safety & Scale</div>
+        <div class="hrs hrs-fe">6 hrs</div>
+      </div>
+      <div class="outcome">You catch bugs before they happen and write code that a whole team can read and maintain confidently.</div>
+      <ul class="tl">
+        <li>Type annotations and inference — let TypeScript catch your mistakes</li>
+        <li>Interfaces, generics, and utility types — reusable, safe contracts</li>
+        <li>Advanced OOP in TypeScript — abstract classes, decorators, mixins</li>
+        <li>Async programming with full type safety</li>
+        <li>TypeScript with Angular — the combination every enterprise uses</li>
+      </ul>
+    </div>
+    <div class="pd d-fe"><div class="dot">11</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- BACK-END divider -->
+  <div class="phase-divider" style="margin-top:24px;">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label label-be">⚙️ Back-End Track — Months 5–9</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <!-- 12. C# Intro -->
+  <div class="phase track-be">
+    <div class="pe"></div>
+    <div class="pd d-be"><div class="dot">12</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Introduction to Programming with C#</div>
+        <div class="hrs hrs-be">15 hrs</div>
+      </div>
+      <div class="outcome">You cross from front-end thinking to back-end logic — and write your first server-side programs.</div>
+      <ul class="tl">
+        <li>How programs execute — memory, the CPU, and binary systems</li>
+        <li>Variables, data types, operators, and type casting in C#</li>
+        <li>Conditions and loops — controlling program flow</li>
+        <li>Arrays and methods — organising back-end logic</li>
+        <li>Build and run your first Console Application</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 13. SQL -->
+  <div class="phase track-be">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">SQL Server — Database Fundamentals</div>
+        <div class="hrs hrs-be">15 hrs</div>
+      </div>
+      <div class="outcome">You design your first real database and query it to retrieve exactly the data you need.</div>
+      <ul class="tl">
+        <li>Why databases exist and how they beat flat files</li>
+        <li>ERD design — sketching your data model before writing SQL</li>
+        <li>Primary keys, foreign keys, and table relationships</li>
+        <li>SELECT, INSERT, UPDATE, DELETE — the four operations every app needs</li>
+        <li>Joins, subqueries, aggregations, and grouping</li>
+        <li>Normalization — building tables that won't cause chaos later</li>
+      </ul>
+    </div>
+    <div class="pd d-be"><div class="dot">13</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 14. Advanced SQL -->
+  <div class="phase track-be">
+    <div class="pe"></div>
+    <div class="pd d-be"><div class="dot">14</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Advanced SQL Server — Production-Level Databases</div>
+        <div class="hrs hrs-be">15 hrs</div>
+      </div>
+      <div class="outcome">You manage a database the way a company's DBA would — secure, performant, and resilient.</div>
+      <ul class="tl">
+        <li>Views, stored procedures, triggers, user-defined functions</li>
+        <li>Indexes — making queries fast even on large datasets</li>
+        <li>Transactions and error handling — data integrity under pressure</li>
+        <li>Users, roles, and permissions — who can see and change what</li>
+        <li>Backups and snapshots — never lose a byte of real data</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 15. OOP -->
+  <div class="phase track-be">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Object-Oriented Programming with C#</div>
+        <div class="hrs hrs-be">15 hrs</div>
+      </div>
+      <div class="outcome">You stop writing scripts and start building structured, scalable back-end software.</div>
+      <ul class="tl">
+        <li>Classes, objects, constructors, and properties</li>
+        <li>Encapsulation — protecting data from misuse</li>
+        <li>Inheritance — reusing code across related types</li>
+        <li>Polymorphism — one interface, many implementations</li>
+        <li>Abstract classes — designing enforced contracts</li>
+        <li>Value types vs reference types — understanding memory allocation</li>
+      </ul>
+    </div>
+    <div class="pd d-be"><div class="dot">15</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 16. Advanced C# -->
+  <div class="phase track-be">
+    <div class="pe"></div>
+    <div class="pd d-be"><div class="dot">16</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Advanced C# — Senior-Level Patterns</div>
+        <div class="hrs hrs-be">30 hrs</div>
+      </div>
+      <div class="outcome">You write the kind of C# that gets you hired — clean, powerful, and built to change.</div>
+      <ul class="tl">
+        <li>Interfaces — designing for flexibility from day one</li>
+        <li>Generics — type-safe, reusable components</li>
+        <li>Delegates — passing behaviour as a parameter</li>
+        <li>Threading — running tasks in parallel</li>
+        <li>Extension methods — adding features to existing types</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 17. LINQ -->
+  <div class="phase track-be">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">LINQ — Query Any Data with One Syntax</div>
+        <div class="hrs hrs-be">5 hrs</div>
+      </div>
+      <div class="outcome">You filter, sort, join, and aggregate data in a single expressive line — no manual loops needed.</div>
+      <ul class="tl">
+        <li>Filtering, sorting, and grouping collections with LINQ</li>
+        <li>Lambda expressions — concise, readable anonymous functions</li>
+        <li>Joining datasets from multiple sources</li>
+        <li>Deferred execution — understanding when queries actually run</li>
+      </ul>
+    </div>
+    <div class="pd d-be"><div class="dot">17</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 18. EF Core -->
+  <div class="phase track-be">
+    <div class="pe"></div>
+    <div class="pd d-be"><div class="dot">18</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Entity Framework Core — C# Meets the Database</div>
+        <div class="hrs hrs-be">10 hrs</div>
+      </div>
+      <div class="outcome">You talk to your database using C# objects — no raw SQL needed for day-to-day work.</div>
+      <ul class="tl">
+        <li>DbContext and models — mapping C# classes to database tables</li>
+        <li>Relationships: one-to-many, many-to-many in code</li>
+        <li>Migrations — evolving your schema safely over time</li>
+        <li>CRUD through LINQ — read, write, update, delete in C#</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 19. MVC -->
+  <div class="phase track-be">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">ASP.NET Core MVC — Full Web Applications</div>
+        <div class="hrs hrs-be">25 hrs</div>
+      </div>
+      <div class="outcome">You build complete, interactive web apps — routing, authentication, real-time features, deployment.</div>
+      <ul class="tl">
+        <li>MVC pattern — how a request becomes a response</li>
+        <li>Razor views, layouts, and partial views</li>
+        <li>Forms, model binding, and server-side validation</li>
+        <li>Sessions, TempData, and cookies — managing user state</li>
+        <li>Identity and authentication — login, register, roles</li>
+        <li>SignalR — real-time notifications and live updates</li>
+        <li>Dependency injection and middleware</li>
+        <li>Deploying your app to a live server</li>
+      </ul>
+    </div>
+    <div class="pd d-be"><div class="dot">19</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 20. Web API -->
+  <div class="phase track-be">
+    <div class="pe"></div>
+    <div class="pd d-be"><div class="dot">20</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">ASP.NET Core Web API — The Back-End Your Angular App Calls</div>
+        <div class="hrs hrs-be">12 hrs</div>
+      </div>
+      <div class="outcome">You build the secure API layer that connects your Angular front-end to your database — this is where both tracks meet.</div>
+      <ul class="tl">
+        <li>RESTful design — verbs, routes, and HTTP status codes</li>
+        <li>Controllers, actions, and JSON responses</li>
+        <li>JWT authentication — securing every endpoint</li>
+        <li>CORS — letting your Angular app call your API safely</li>
+        <li>Exception handling and global middleware</li>
+        <li>Testing, debugging, and deploying a production-ready API</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ANGULAR divider -->
+  <div class="phase-divider" style="margin-top:24px;">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label label-ang">🅰 Angular Track — Months 10–11</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <!-- 21. Angular -->
+  <div class="phase track-ang">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Angular — Enterprise Front-End Framework</div>
+        <div class="hrs hrs-ang">50 hrs</div>
+      </div>
+      <div class="outcome">You build large, maintainable, production-grade SPAs — the kind that power real company products.</div>
+      <ul class="tl">
+        <li>Components and data binding — one-way, two-way, event, property</li>
+        <li>Structural directives and content projection — ng-content, ng-template</li>
+        <li>Component lifecycle — knowing exactly when Angular does what</li>
+        <li>Services and dependency injection — sharing logic across your app</li>
+        <li>Routing in depth — nested routes, guards, lazy loading</li>
+        <li>Reactive forms — complex validation the professional way</li>
+        <li>HTTP requests — calling your .NET Web API from Angular</li>
+        <li>JWT auth integration — login, tokens, and protected routes</li>
+        <li>RxJS and Observables — managing async data streams</li>
+        <li>NgRx — state management for large applications</li>
+        <li>Signals and standalone components — the modern Angular approach</li>
+        <li>Change detection, performance, and Angular internationalisation</li>
+        <li>Unit testing, e2e testing, and code coverage reports</li>
+      </ul>
+    </div>
+    <div class="pd d-ang"><div class="dot">21</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- TOOLS divider -->
+  <div class="phase-divider" style="margin-top:24px;">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label" style="color:#38bdf8;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);">🛠 Developer Tools — Month 11</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <!-- 22. Git + Source Control -->
+  <div class="phase track-ang">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">Source Control with Git & GitHub</div>
+        <div class="hrs hrs-ang">included</div>
+      </div>
+      <div class="outcome">You stop losing work and start collaborating — every employer expects Git from day one.</div>
+      <ul class="tl">
+        <li>Why source control exists — the problem it solves before you ever need it</li>
+        <li>Git basics — init, add, commit, status, log in practice</li>
+        <li>GitHub fundamentals — remote repositories, push, pull, clone</li>
+        <li>Branches — working on features without breaking the main codebase</li>
+        <li>Merge and conflict resolution — handling when two developers change the same file</li>
+        <li>Pull Requests and code reviews — the standard professional team workflow</li>
+        <li>Branching strategy — how real teams organise their Git history</li>
+        <li>Best practices — commit messages, .gitignore, keeping a clean history</li>
+      </ul>
+    </div>
+    <div class="pd d-ang"><div class="dot">22</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 23. AI for Developers -->
+  <div class="phase track-ang">
+    <div class="pe"></div>
+    <div class="pd d-ang"><div class="dot">23</div></div>
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">AI for Developers — Work Smarter, Not Harder</div>
+        <div class="hrs hrs-ang">included</div>
+      </div>
+      <div class="outcome">You use AI as a multiplier — writing code faster, debugging smarter, and always staying in control of the output.</div>
+      <ul class="tl">
+        <li>How to use AI tools effectively — not as a crutch but as a professional superpower</li>
+        <li>Prompt engineering basics — getting consistently useful output from AI</li>
+        <li>AI for code generation and debugging — the right and wrong ways to use it</li>
+        <li>AI for documentation and code review — saving hours on repetitive tasks</li>
+        <li>AI limitations and common mistakes — knowing exactly when not to trust it</li>
+        <li>Security and privacy — what you should never send to an AI tool</li>
+        <li>Combining Git and AI workflows — the modern full-stack developer's daily toolkit</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FINAL divider -->
+  <div class="phase-divider" style="margin-top:24px;">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-label label-fin">🏁 Real Projects & Career — Month 12</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <!-- 24. Projects + Career -->
+  <div class="phase track-fin">
+    <div class="pc">
+      <div class="ph">
+        <div class="pt">10+ Projects · 100+ Assignments · Business · Freelancing</div>
+        <div class="hrs hrs-fin">6 hrs</div>
+      </div>
+      <div class="outcome">You graduate with a portfolio of real, deployed projects and a concrete plan for your first job or freelance client.</div>
+      <ul class="tl">
+        <li>10+ complete full-stack projects — Angular front-end connected to a .NET API with a real database</li>
+        <li>100+ hands-on assignments — one after every key concept, so nothing slips through</li>
+        <li>Business sessions — how tech companies work, how to interview, how to price your value</li>
+        <li>Freelancing sessions — platforms, writing proposals, landing your first paid project</li>
+        <li>Mentor follow-up throughout — you're never stuck alone on a problem</li>
+        <li>Free trial lecture before you even commit — see if it's right for you</li>
+      </ul>
+    </div>
+    <div class="pd d-end"><div class="dot">🏁</div></div>
+    <div class="pe"></div>
+  </div>
+
+</div><!-- /journey -->
+
+<!-- SKILLS YOU UNLOCK -->
+<section class="skills-section">
+  <div class="sec-title" style="padding-bottom:40px;">
+    <h2>Skills you'll have when you graduate</h2>
+    <p>Each one is something real employers and clients pay for in Egypt and globally.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="sk sk-fe">
+      <div class="sk-icon">🌐</div>
+      <div class="sk-name">HTML · CSS · JS</div>
+      <div class="sk-desc">Build any UI a designer hands you, from scratch</div>
+    </div>
+    <div class="sk sk-fe">
+      <div class="sk-icon">📱</div>
+      <div class="sk-name">Responsive Design</div>
+      <div class="sk-desc">Bootstrap 5, Tailwind CSS, SCSS, Flexbox & Grid</div>
+    </div>
+    <div class="sk sk-fe">
+      <div class="sk-icon">⚡</div>
+      <div class="sk-name">TypeScript & ES6</div>
+      <div class="sk-desc">Modern JavaScript the way every serious team writes it</div>
+    </div>
+    <div class="sk sk-ang">
+      <div class="sk-icon">🅰</div>
+      <div class="sk-name">Angular</div>
+      <div class="sk-desc">SPAs, NgRx, RxJS, Signals — the full enterprise stack</div>
+    </div>
+    <div class="sk sk-be">
+      <div class="sk-icon">⚙️</div>
+      <div class="sk-name">C# & .NET</div>
+      <div class="sk-desc">OOP, generics, delegates, threading — production C#</div>
+    </div>
+    <div class="sk sk-be">
+      <div class="sk-icon">🗄️</div>
+      <div class="sk-name">SQL Server</div>
+      <div class="sk-desc">Design, query, optimise, and secure real databases</div>
+    </div>
+    <div class="sk sk-be">
+      <div class="sk-icon">🔗</div>
+      <div class="sk-name">Entity Framework</div>
+      <div class="sk-desc">Bridge C# to your database — migrations and CRUD</div>
+    </div>
+    <div class="sk sk-be">
+      <div class="sk-icon">🚀</div>
+      <div class="sk-name">REST APIs</div>
+      <div class="sk-desc">Build and deploy APIs consumed by Angular or any client</div>
+    </div>
+    <div class="sk sk-be">
+      <div class="sk-icon">🔒</div>
+      <div class="sk-name">Auth & Security</div>
+      <div class="sk-desc">JWT, identity, CORS — protect users and data end to end</div>
+    </div>
+    <div class="sk sk-gen">
+      <div class="sk-icon">🏗️</div>
+      <div class="sk-name">Full-Stack Integration</div>
+      <div class="sk-desc">Connect Angular to a .NET API to a SQL database — the complete pipeline</div>
+    </div>
+    <div class="sk sk-gen">
+      <div class="sk-icon">📦</div>
+      <div class="sk-name">Deployment</div>
+      <div class="sk-desc">Ship real apps to the web, not just run them locally</div>
+    </div>
+    <div class="sk sk-gen">
+      <div class="sk-icon">💼</div>
+      <div class="sk-name">Career-Ready</div>
+      <div class="sk-desc">Portfolio, freelance strategy, and how to land your first client or job</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to start?<br><span style="color:var(--cyan)">Steps Learning</span> is waiting for you.</h2>
+  <p>ISO 9001:2015 certified · Instructors with 10+ years experience · Mentors who follow up with you · 0% interest installments</p>
+  <div class="contact-row">
+    <a class="contact-item" href="mailto:stepslearning.net@gmail.com">✉ stepslearning.net@gmail.com</a>
+    <a class="contact-item" href="tel:01012005254">📞 01012005254</a>
+    <a class="contact-item" href="https://stepslearning.net" target="_blank">🌐 stepslearning.net</a>
+    <span class="contact-item">📍 Dokki, 9 Tahrir St — 4th Floor</span>
+  </div>
+</section>
+
+<script>
+  const bar = document.getElementById('pbar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  });
+</script>
+</body>
+</html>
